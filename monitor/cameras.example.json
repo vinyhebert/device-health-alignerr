@@ -1,0 +1,15 @@
+[
+  {
+    "id": "demo-camera-1",
+    "name": "Demo camera",
+    "ip": "192.0.2.10",
+    "rtsp_url": "rtsp://192.0.2.10:554/demo",
+    "device_type": "camera"
+  },
+  {
+    "id": "demo-panel-1",
+    "name": "Demo access controller",
+    "ip": "192.0.2.30",
+    "device_type": "access_control_panel"
+  }
+]

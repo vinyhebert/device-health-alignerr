@@ -1,0 +1,17 @@
+services:
+  monitor:
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --reload
+    volumes:
+      - ./monitor/app:/app/app
+      - ./monitor/tests:/app/tests
+      - ./monitor/cameras.json:/app/cameras.json
+      - ./monitor/cameras.sim.json:/app/cameras.sim.json
+      - ./monitor/.env:/app/.env
+

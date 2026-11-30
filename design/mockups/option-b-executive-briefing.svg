@@ -1,0 +1,99 @@
+<svg width="1440" height="1080" viewBox="0 0 1440 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="1080" fill="#EEE6D9"/>
+  <rect x="40" y="28" width="1360" height="1024" rx="34" fill="#FFFAF2"/>
+  <rect x="40" y="28" width="1360" height="240" rx="34" fill="url(#hero)"/>
+  <text x="88" y="86" fill="#F6ECDD" font-family="Segoe UI, Arial, sans-serif" font-size="16" letter-spacing="2">ACC CAMERA HEALTH</text>
+  <text x="88" y="148" fill="white" font-family="Georgia, serif" font-size="52" font-weight="700">Executive Briefing</text>
+  <text x="88" y="190" fill="#F7EBD7" font-family="Segoe UI, Arial, sans-serif" font-size="19">Um painel mais elegante para apresentar confiabilidade, criticidade e crescimento do parque.</text>
+  <rect x="1098" y="76" width="250" height="124" rx="28" fill="rgba(255,250,242,0.16)" stroke="rgba(255,250,242,0.3)"/>
+  <text x="1130" y="114" fill="#F8EEDA" font-family="Segoe UI, Arial, sans-serif" font-size="14">Ultima atualizacao</text>
+  <text x="1130" y="154" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700">09:42</text>
+  <text x="1130" y="182" fill="#F8EEDA" font-family="Segoe UI, Arial, sans-serif" font-size="14">11 de abril</text>
+
+  <rect x="88" y="214" width="292" height="154" rx="28" fill="#FFFDF9" stroke="#E8DDCF"/>
+  <text x="122" y="260" fill="#746C61" font-family="Segoe UI, Arial, sans-serif" font-size="15">Saude geral do parque</text>
+  <text x="122" y="318" fill="#1D1A16" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700">98.72%</text>
+  <text x="122" y="346" fill="#746C61" font-family="Segoe UI, Arial, sans-serif" font-size="14">media consolidada nos ultimos 7 dias</text>
+
+  <rect x="398" y="214" width="292" height="154" rx="28" fill="#163427"/>
+  <text x="432" y="260" fill="#B7DCC7" font-family="Segoe UI, Arial, sans-serif" font-size="15">Ativos online</text>
+  <text x="432" y="318" fill="#F8FFF9" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700">121</text>
+  <text x="432" y="346" fill="#B7DCC7" font-family="Segoe UI, Arial, sans-serif" font-size="14">comportamento estavel</text>
+
+  <rect x="708" y="214" width="292" height="154" rx="28" fill="#FFFDF9" stroke="#E8DDCF"/>
+  <text x="742" y="260" fill="#746C61" font-family="Segoe UI, Arial, sans-serif" font-size="15">Ocorrencias criticas</text>
+  <text x="742" y="318" fill="#B4443A" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700">7</text>
+  <text x="742" y="346" fill="#746C61" font-family="Segoe UI, Arial, sans-serif" font-size="14">2 merecem acao imediata</text>
+
+  <rect x="1018" y="214" width="330" height="154" rx="28" fill="#FFFDF9" stroke="#E8DDCF"/>
+  <text x="1052" y="260" fill="#746C61" font-family="Segoe UI, Arial, sans-serif" font-size="15">Tendencia semanal</text>
+  <polyline points="1052,324 1108,312 1168,320 1218,280 1272,292 1320,246" fill="none" stroke="#D68C2F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1320" cy="246" r="7" fill="#1F8C4D"/>
+
+  <rect x="88" y="410" width="422" height="594" rx="30" fill="#FFFDF9" stroke="#E8DDCF"/>
+  <text x="126" y="462" fill="#1E1B18" font-family="Georgia, serif" font-size="30" font-weight="700">Adicionar novo dispositivo</text>
+  <text x="126" y="494" fill="#746C61" font-family="Segoe UI, Arial, sans-serif" font-size="15">Painel mais premium, com formulario destacado e espaco para onboarding do operador.</text>
+  <rect x="126" y="552" width="346" height="56" rx="18" fill="#F7F0E5" stroke="#E0D4C1"/>
+  <text x="148" y="586" fill="#2D2924" font-family="Segoe UI, Arial, sans-serif" font-size="16">Camera</text>
+  <rect x="126" y="634" width="346" height="56" rx="18" fill="#F7F0E5" stroke="#E0D4C1"/>
+  <text x="148" y="668" fill="#A39786" font-family="Segoe UI, Arial, sans-serif" font-size="16">cam-estacionamento-04</text>
+  <rect x="126" y="716" width="346" height="56" rx="18" fill="#F7F0E5" stroke="#E0D4C1"/>
+  <text x="148" y="750" fill="#A39786" font-family="Segoe UI, Arial, sans-serif" font-size="16">192.0.2.48</text>
+  <rect x="126" y="798" width="346" height="56" rx="18" fill="#F7F0E5" stroke="#E0D4C1"/>
+  <text x="148" y="832" fill="#A39786" font-family="Segoe UI, Arial, sans-serif" font-size="15">rtsp://192.0.2.48/stream</text>
+  <rect x="126" y="892" width="196" height="58" rx="29" fill="#2B241E"/>
+  <text x="174" y="928" fill="#FFF8EF" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">Salvar camera</text>
+  <text x="126" y="982" fill="#746C61" font-family="Segoe UI, Arial, sans-serif" font-size="14">Placas TCP/IP e antenas RF aparecem como proximas categorias da plataforma.</text>
+
+  <rect x="538" y="410" width="810" height="286" rx="30" fill="#FFFDF9" stroke="#E8DDCF"/>
+  <text x="576" y="462" fill="#1E1B18" font-family="Georgia, serif" font-size="30" font-weight="700">Mesa de decisao</text>
+  <text x="576" y="494" fill="#746C61" font-family="Segoe UI, Arial, sans-serif" font-size="15">Tabela grande, limpa e com acentos mais sutis para status e risco.</text>
+  <line x1="576" y1="538" x2="1310" y2="538" stroke="#ECE1D3"/>
+  <text x="576" y="566" fill="#8A7D6B" font-family="Segoe UI, Arial, sans-serif" font-size="12" letter-spacing="1.3">SITE</text>
+  <text x="790" y="566" fill="#8A7D6B" font-family="Segoe UI, Arial, sans-serif" font-size="12" letter-spacing="1.3">ESTADO</text>
+  <text x="932" y="566" fill="#8A7D6B" font-family="Segoe UI, Arial, sans-serif" font-size="12" letter-spacing="1.3">SLA</text>
+  <text x="1064" y="566" fill="#8A7D6B" font-family="Segoe UI, Arial, sans-serif" font-size="12" letter-spacing="1.3">EVENTOS</text>
+  <text x="1188" y="566" fill="#8A7D6B" font-family="Segoe UI, Arial, sans-serif" font-size="12" letter-spacing="1.3">OBSERVACAO</text>
+
+  <rect x="576" y="590" width="734" height="70" rx="18" fill="#FCFAF6"/>
+  <text x="600" y="632" fill="#1E1B18" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">Portaria Principal</text>
+  <rect x="790" y="607" width="86" height="28" rx="14" fill="#E8F3EB"/><text x="816" y="626" fill="#1F8C4D" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Online</text>
+  <text x="932" y="632" fill="#1E1B18" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">99.98%</text>
+  <text x="1076" y="632" fill="#1E1B18" font-family="Segoe UI, Arial, sans-serif" font-size="16">1</text>
+  <text x="1188" y="632" fill="#6F6659" font-family="Segoe UI, Arial, sans-serif" font-size="14">sem alerta nas ultimas 48h</text>
+
+  <rect x="576" y="670" width="734" height="70" rx="18" fill="#FFF4F2"/>
+  <text x="600" y="712" fill="#1E1B18" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">Doca 02</text>
+  <rect x="790" y="687" width="90" height="28" rx="14" fill="#F8E4E1"/><text x="814" y="706" fill="#B4443A" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Offline</text>
+  <text x="932" y="712" fill="#1E1B18" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">91.12%</text>
+  <text x="1076" y="712" fill="#1E1B18" font-family="Segoe UI, Arial, sans-serif" font-size="16">4</text>
+  <text x="1188" y="712" fill="#6F6659" font-family="Segoe UI, Arial, sans-serif" font-size="14">queda de 1h17, investigar link</text>
+
+  <rect x="538" y="724" width="810" height="280" rx="30" fill="#FFFDF9" stroke="#E8DDCF"/>
+  <text x="576" y="776" fill="#1E1B18" font-family="Georgia, serif" font-size="30" font-weight="700">Visao por ambientes</text>
+  <text x="576" y="808" fill="#746C61" font-family="Segoe UI, Arial, sans-serif" font-size="15">Cards grandes e sofisticados para uma leitura mais institucional.</text>
+
+  <rect x="576" y="846" width="220" height="120" rx="24" fill="#163427"/>
+  <text x="602" y="888" fill="#B7DCC7" font-family="Segoe UI, Arial, sans-serif" font-size="14">Portaria</text>
+  <text x="602" y="932" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700">12 / 12</text>
+  <text x="602" y="954" fill="#B7DCC7" font-family="Segoe UI, Arial, sans-serif" font-size="13">totalmente operacional</text>
+
+  <rect x="824" y="846" width="220" height="120" rx="24" fill="#F8E8D5"/>
+  <text x="850" y="888" fill="#8C5A1A" font-family="Segoe UI, Arial, sans-serif" font-size="14">Recepcao</text>
+  <text x="850" y="932" fill="#8C5A1A" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700">7 / 8</text>
+  <text x="850" y="954" fill="#8C5A1A" font-family="Segoe UI, Arial, sans-serif" font-size="13">um ponto em observacao</text>
+
+  <rect x="1072" y="846" width="220" height="120" rx="24" fill="#F7E4E1"/>
+  <text x="1098" y="888" fill="#B4443A" font-family="Segoe UI, Arial, sans-serif" font-size="14">Docas</text>
+  <text x="1098" y="932" fill="#B4443A" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700">5 / 8</text>
+  <text x="1098" y="954" fill="#B4443A" font-family="Segoe UI, Arial, sans-serif" font-size="13">area mais critica do momento</text>
+
+  <defs>
+    <linearGradient id="hero" x1="40" y1="28" x2="1300" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3E2A1F"/>
+      <stop offset="0.55" stop-color="#7F5A2B"/>
+      <stop offset="1" stop-color="#154535"/>
+    </linearGradient>
+  </defs>
+</svg>
+

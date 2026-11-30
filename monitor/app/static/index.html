@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Device Health</title>
+  <!-- Tudo servido localmente para a cliente funcionar sem internet.
+       Config customizada (brand/navy/box-shadow) vive em monitor/tailwind.config.js;
+       rebuild com `npm run build:css` no monitor/. -->
+  <link rel="stylesheet" href="/static/tailwind.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen">
+
+  <main class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+    <!-- Hero / Header -->
+    <header class="rounded-2xl bg-white shadow-card border border-slate-200/70 overflow-hidden">
+      <div class="bg-gradient-to-br from-brand-50 via-white to-slate-50 px-6 sm:px-8 py-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-brand-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+              Reckitt Device Health
+            </span>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-navy-900">
+              Disponibilidade dos dispositivos
+            </h1>
+            <p class="text-sm text-slate-600 max-w-prose">
+              Leitura executiva para reduzir risco de perda de gravacao.
+            </p>
+          </div>
+          <div class="flex flex-col items-start lg:items-end gap-2">
+            <button id="critical-chip" type="button"
+                    class="hidden inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 hover:border-amber-300 px-3 py-1.5 text-sm font-semibold text-amber-800 transition-colors"
+                    title="Filtrar tabela para dispositivos oscilando (abaixo do SLA)">
+              <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+              <span id="critical-count">0</span> <span>oscilando</span>
+            </button>
+            <span id="refresh-note" class="text-xs font-medium text-slate-500">Atualizando...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-slate-200/70 border-t border-slate-200/70">
+        <div class="px-6 py-4">
+          <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Dispositivos</p>
+          <p id="cameras-configured" class="mt-1 text-2xl font-bold text-navy-900">-</p>
+        </div>
+        <div class="px-6 py-4">
+          <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Online</p>
+          <p id="online-now" class="mt-1 text-2xl font-bold text-emerald-600">-</p>
+        </div>
+        <div class="px-6 py-4">
+          <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Offline</p>
+          <p id="offline-now" class="mt-1 text-2xl font-bold text-rose-600">-</p>
+        </div>
+        <div class="px-6 py-4">
+          <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Ultimo ciclo</p>
+          <p id="last-cycle" class="mt-1 text-sm font-semibold text-slate-700">-</p>
+          <p class="mt-0.5 text-[11px] text-slate-400">
+            duracao: <span id="last-cycle-duration" class="font-mono">-</span>
+          </p>
+        </div>
+      </div>
+
+      <div id="error-banner" class="hidden border-t border-rose-200 bg-rose-50 px-6 py-3 text-sm font-medium text-rose-700"></div>
+    </header>
+
+    <!-- Risk operacional -->
+    <section class="rounded-2xl bg-white shadow-card border border-slate-200/70">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 px-6 py-5 border-b border-slate-200/70">
+        <div>
+          <h2 class="text-lg font-bold text-navy-900">Risco operacional</h2>
+          <p class="text-sm text-slate-500">Playback, quedas e estabilidade.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="window-select" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Janela</label>
+          <select id="window-select" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block py-2 px-3">
+            <option value="24h">Ultimas 24h</option>
+            <option value="7d" selected>Ultimos 7 dias</option>
+            <option value="30d">Ultimos 30 dias</option>
+          </select>
+        </div>
+      </div>
+      <div id="availability-summary" class="px-6 py-4 border-b border-slate-200/70 bg-slate-50/60 text-sm text-slate-700"></div>
+      <div id="table-filter-bar" class="px-6 py-3 border-b border-slate-200/70 flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-slate-500 font-semibold uppercase tracking-wider mr-1">Mostrar</span>
+        <button type="button" data-filter="all" class="filter-btn rounded-full border px-3 py-1 transition-colors bg-navy-900 border-navy-900 text-white">Todos</button>
+        <button type="button" data-filter="oscilando" class="filter-btn rounded-full border px-3 py-1 transition-colors bg-white border-slate-300 text-slate-600 hover:border-slate-400">Oscilando</button>
+        <button type="button" data-filter="offline" class="filter-btn rounded-full border px-3 py-1 transition-colors bg-white border-slate-300 text-slate-600 hover:border-slate-400">Offline agora</button>
+        <button type="button" data-filter="saudavel" class="filter-btn rounded-full border px-3 py-1 transition-colors bg-white border-slate-300 text-slate-600 hover:border-slate-400">Saudavel</button>
+        <span class="ml-auto text-slate-500"><span id="table-shown-count">0</span> de <span id="table-total-count">0</span></span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="text-xs uppercase tracking-wider text-slate-500 bg-slate-50">
+            <tr>
+              <th class="px-6 py-3 font-semibold">Camera</th>
+              <th class="px-6 py-3 font-semibold">Risco</th>
+              <th class="px-6 py-3 font-semibold">Status</th>
+              <th class="px-6 py-3 font-semibold">Disponibilidade</th>
+              <th class="px-6 py-3 font-semibold">Quedas</th>
+              <th class="px-6 py-3 font-semibold">Leitura operacional</th>
+            </tr>
+          </thead>
+          <tbody id="availability-body" class="divide-y divide-slate-200/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Incidentes simultaneos (causa compartilhada) - colapsado por default -->
+    <section class="rounded-2xl bg-white shadow-card border border-slate-200/70">
+      <details>
+        <summary class="px-6 py-4 cursor-pointer flex items-center justify-between gap-3 select-none list-none [&::-webkit-details-marker]:hidden">
+          <div>
+            <h2 class="text-base font-bold text-navy-900">Incidentes simultaneos</h2>
+            <p class="text-xs text-slate-500 max-w-2xl">Quedas de 2+ dispositivos em &lt;=90s = causa compartilhada (switch, link, energia). Clique para expandir.</p>
+          </div>
+          <span id="incidents-count" class="shrink-0 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold px-2.5 py-1">&ndash;</span>
+        </summary>
+        <div class="border-t border-slate-200/70">
+          <div class="px-6 py-3 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <label for="incidents-window-select" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Periodo</label>
+              <select id="incidents-window-select" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block py-2 px-3">
+                <option value="24h">24h</option>
+                <option value="7d" selected>7 dias</option>
+                <option value="15d">15 dias</option>
+                <option value="30d">30 dias</option>
+              </select>
+            </div>
+            <button type="button" id="reset-history-btn"
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-white hover:bg-rose-50 text-rose-700 text-xs font-semibold px-3 py-1.5 transition-colors"
+                    title="HML: apaga TODO o historico de eventos/status. Disponibilidade, incidentes e linha do tempo recomecam do zero.">
+              Zerar historico (HML)
+            </button>
+          </div>
+          <div id="incidents-body" class="p-6 space-y-3 text-sm text-slate-500">Carregando incidentes...</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Lacunas de gravacao (linha do tempo) -->
+    <section class="rounded-2xl bg-white shadow-card border border-slate-200/70">
+      <div class="px-6 py-5 border-b border-slate-200/70 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-navy-900">Lacunas de gravacao</h2>
+          <p class="text-sm text-slate-500 max-w-2xl">Janelas em que cada dispositivo ficou offline (sem imagem no VMS). Passe o cursor sobre um bloco vermelho para ver inicio, fim, duracao e motivo.</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0 flex-wrap">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 select-none cursor-pointer">
+            <input id="timeline-show-all" type="checkbox" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+            Mostrar todas (incluindo sem quedas)
+          </label>
+          <div class="flex items-center gap-2">
+            <label for="timeline-window-select" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Periodo</label>
+            <select id="timeline-window-select" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block py-2 px-3">
+              <option value="7d" selected>7 dias</option>
+              <option value="15d">15 dias</option>
+              <option value="30d">30 dias</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-3 border-b border-slate-200/70 text-xs text-slate-600 flex flex-wrap items-center gap-4 bg-slate-50/40">
+        <span class="font-semibold uppercase tracking-wider text-slate-500">Faixa</span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-3 h-3 rounded-sm bg-emerald-400"></span> Online
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-3 h-3 rounded-sm bg-rose-500"></span> Offline
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-3 h-3 rounded-sm bg-slate-300"></span> Sem obs.
+        </span>
+        <span class="border-l border-slate-300 h-4"></span>
+        <span class="font-semibold uppercase tracking-wider text-slate-500">Padrao por hora</span>
+        <span class="inline-flex items-center gap-1.5" title="Numero de quedas iniciadas em cada hora do dia, agregado na janela">
+          <span class="inline-block w-3 h-3 rounded-sm bg-rose-200"></span> 1
+          <span class="inline-block w-3 h-3 rounded-sm bg-rose-400"></span> 2-3
+          <span class="inline-block w-3 h-3 rounded-sm bg-rose-600"></span> 4+
+        </span>
+        <span id="timeline-period" class="ml-auto font-mono text-slate-500">-</span>
+      </div>
+      <div id="timeline-body" class="p-6 space-y-3 text-sm text-slate-500">Carregando linha do tempo...</div>
+    </section>
+
+    <!-- Cadastro (colapsado por default) -->
+    <section class="rounded-2xl bg-white shadow-card border border-slate-200/70">
+      <details>
+        <summary class="px-6 py-4 cursor-pointer flex items-center justify-between gap-3 select-none list-none [&::-webkit-details-marker]:hidden">
+          <div>
+            <h2 class="text-base font-bold text-navy-900">Adicionar dispositivo</h2>
+            <p class="text-xs text-slate-500">Cadastro rapido. Clique para expandir.</p>
+          </div>
+          <span class="rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-xs font-semibold px-2.5 py-1 group-open:hidden">+ novo</span>
+        </summary>
+      <form id="device-form" class="grid grid-cols-1 lg:grid-cols-2 gap-4 p-6 border-t border-slate-200/70">
+        <div class="lg:col-span-2">
+          <label for="device-type" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Tipo de dispositivo</label>
+          <select id="device-type" name="device_type" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full py-2.5 px-3">
+            <option value="camera" selected>Camera</option>
+          </select>
+          <p id="device-type-note" class="mt-1.5 text-xs text-slate-500">Hoje o monitoramento ativo cobre cameras.</p>
+        </div>
+        <div>
+          <label for="device-id" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Nome do dispositivo</label>
+          <input id="device-id" name="id" type="text" placeholder="cam-portaria-01" required
+                 class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full py-2.5 px-3 placeholder:text-slate-400">
+          <p class="mt-1 text-[11px] text-slate-400">Vira o identificador interno tambem; voce pode renomear o display depois sem perder historico.</p>
+        </div>
+        <div>
+          <label for="device-ip" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">IP ou host</label>
+          <input id="device-ip" name="ip" type="text" placeholder="192.0.2.10" required
+                 class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full py-2.5 px-3 placeholder:text-slate-400">
+        </div>
+        <div id="device-rtsp-field" class="lg:col-span-2">
+          <label for="device-rtsp-url" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">RTSP URL</label>
+          <input id="device-rtsp-url" name="rtsp_url" type="text" placeholder="rtsp://192.0.2.10:554/stream" required
+                 class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full py-2.5 px-3 placeholder:text-slate-400">
+        </div>
+        <div class="lg:col-span-2 flex flex-col sm:flex-row sm:items-center gap-3 pt-2">
+          <button id="device-submit" type="submit"
+                  class="inline-flex items-center justify-center rounded-lg bg-brand-600 hover:bg-brand-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold px-5 py-2.5 transition-colors shadow-sm">
+            Salvar dispositivo
+          </button>
+          <span id="device-feedback" class="text-sm font-medium text-slate-500"></span>
+        </div>
+      </form>
+      </details>
+    </section>
+
+    <!-- SLA editavel pelo painel -->
+    <section class="rounded-2xl bg-slate-50/60 border border-slate-200/70 px-4 py-3 text-xs text-slate-600">
+      <details>
+        <summary class="cursor-pointer flex items-center gap-2 select-none list-none [&::-webkit-details-marker]:hidden">
+          <span class="font-semibold uppercase tracking-wider text-slate-500">SLA</span>
+          <span>·</span>
+          <span>Disponibilidade minima aceitavel: <strong id="threshold-unstable-availability" class="font-semibold text-slate-800">-</strong></span>
+          <span>·</span>
+          <span class="text-slate-500">Abaixo do SLA com online = <strong class="text-amber-700">Oscilando</strong>; >= = <strong class="text-emerald-700">Saudavel</strong>; offline agora = <strong class="text-rose-700">Offline</strong> (precede o SLA)</span>
+          <span class="ml-auto text-slate-400 hover:text-slate-600">Editar →</span>
+        </summary>
+        <form id="sla-form" class="mt-3 flex flex-wrap items-center gap-3">
+          <label for="sla-input" class="font-semibold text-slate-600">Novo SLA (%):</label>
+          <input id="sla-input" type="number" min="0.1" max="100" step="0.1" required
+                 class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 py-1.5 px-3 w-28">
+          <button type="submit" id="sla-save-btn"
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-semibold px-3 py-1.5 transition-colors">
+            Salvar
+          </button>
+          <button type="button" id="sla-reset-btn"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-3 py-1.5 transition-colors"
+                  title="Volta ao valor padrao do .env e apaga o override persistido">
+            Restaurar padrao
+          </button>
+          <span id="sla-feedback" class="text-xs text-slate-500"></span>
+        </form>
+        <p class="mt-2 text-[11px] text-slate-400">
+          O valor salvo aqui vale imediatamente (sem restart) e persiste em
+          <code class="font-mono bg-white border border-slate-200 rounded px-1.5">data/risk_thresholds.json</code>.
+          Restaurar padrao volta ao
+          <code class="font-mono bg-white border border-slate-200 rounded px-1.5">RISK_UNSTABLE_AVAILABILITY_PERCENT</code> do .env.
+        </p>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- Modal -->
+  <div id="device-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4" aria-hidden="true">
+    <div role="dialog" aria-modal="true" aria-labelledby="device-modal-title"
+         class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between px-6 py-5 border-b border-slate-200">
+        <div>
+          <p id="device-modal-kicker" class="text-xs font-semibold uppercase tracking-widest text-brand-600">Detalhes</p>
+          <h3 id="device-modal-title" class="mt-1 text-xl font-bold text-navy-900">Dispositivo</h3>
+        </div>
+        <button id="device-modal-close" type="button" aria-label="Fechar detalhes"
+                class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg p-1.5 transition-colors text-xl leading-none w-8 h-8 flex items-center justify-center">
+          &times;
+        </button>
+      </div>
+      <section id="device-modal-view" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 px-6 py-5">
+        <div class="sm:col-span-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Leitura operacional</span>
+          <p id="device-modal-note" class="mt-1 text-sm text-slate-700">-</p>
+        </div>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Classificacao</span>
+          <strong id="device-modal-risk-label" class="block mt-1 text-base font-semibold text-slate-900">-</strong>
+        </div>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Status atual</span>
+          <strong id="device-modal-status" class="block mt-1 text-base font-semibold text-slate-900">-</strong>
+        </div>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">IP ou host</span>
+          <strong id="device-modal-ip" class="block mt-1 text-base font-semibold text-slate-900">-</strong>
+        </div>
+        <div id="device-modal-offline-row">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tempo offline</span>
+          <strong id="device-modal-offline" class="block mt-1 text-base font-semibold text-slate-900">-</strong>
+        </div>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Ultima verificacao</span>
+          <strong id="device-modal-check" class="block mt-1 text-sm font-semibold text-slate-700">-</strong>
+        </div>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Ultima mudanca</span>
+          <strong id="device-modal-change" class="block mt-1 text-sm font-semibold text-slate-700">-</strong>
+        </div>
+        <div class="sm:col-span-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Motivo</span>
+          <strong id="device-modal-reason" class="block mt-1 text-sm font-semibold text-slate-700">-</strong>
+        </div>
+      </section>
+      <section id="device-modal-edit" class="hidden px-6 py-5 space-y-4">
+        <p class="text-xs text-slate-500">
+          Renomear so altera o rotulo de exibicao; o identificador interno (chave de historico) eh imutavel.
+          IP e RTSP novos valem a partir do proximo ciclo.
+        </p>
+        <div>
+          <label for="device-modal-edit-id" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Nome</label>
+          <input id="device-modal-edit-id" type="text" autocomplete="off"
+                 class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none">
+        </div>
+        <div>
+          <label for="device-modal-edit-ip" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">IP ou host</label>
+          <input id="device-modal-edit-ip" type="text" autocomplete="off"
+                 class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none">
+        </div>
+        <div id="device-modal-edit-rtsp-field">
+          <label for="device-modal-edit-rtsp" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">RTSP URL</label>
+          <input id="device-modal-edit-rtsp" type="text" autocomplete="off"
+                 class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none">
+        </div>
+      </section>
+      <div class="flex items-center justify-between gap-3 px-6 py-4 border-t border-slate-200 bg-slate-50/50 rounded-b-2xl">
+        <p id="device-modal-feedback" class="text-xs text-slate-500 min-h-[1rem]"></p>
+        <div id="device-modal-actions-view" class="flex items-center gap-2">
+          <button id="device-modal-edit-btn" type="button"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            Editar
+          </button>
+          <button id="device-modal-delete" type="button"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-sm font-semibold text-rose-700 hover:bg-rose-50 hover:border-rose-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            Excluir dispositivo
+          </button>
+        </div>
+        <div id="device-modal-actions-edit" class="hidden flex items-center gap-2">
+          <button id="device-modal-cancel-btn" type="button"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            Cancelar
+          </button>
+          <button id="device-modal-save-btn" type="button"
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            Salvar alteracoes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+

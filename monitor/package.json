@@ -1,0 +1,13 @@
+{
+  "name": "acc-camera-health-ui",
+  "private": true,
+  "description": "Build de assets estaticos do painel (Tailwind CSS) para servir offline na cliente.",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i tailwind.input.css -o app/static/tailwind.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i tailwind.input.css -o app/static/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
+

@@ -1,0 +1,79 @@
+<svg width="1440" height="1080" viewBox="0 0 1440 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="1080" fill="#F1F5F2"/>
+  <rect x="32" y="24" width="1376" height="1032" rx="34" fill="#FAFDFC"/>
+  <circle cx="1210" cy="168" r="240" fill="#DCEEE5"/>
+  <circle cx="1288" cy="904" r="186" fill="#E5F0EB"/>
+  <text x="86" y="84" fill="#2B4C3E" font-family="Segoe UI, Arial, sans-serif" font-size="16" letter-spacing="2">ACC CAMERA HEALTH</text>
+  <text x="86" y="146" fill="#18362B" font-family="Georgia, serif" font-size="50" font-weight="700">Network Atmosphere</text>
+  <text x="86" y="188" fill="#66796F" font-family="Segoe UI, Arial, sans-serif" font-size="18">Uma direcao mais contemporanea, com leitura espacial e clima de centro de monitoramento.</text>
+
+  <rect x="86" y="232" width="1268" height="162" rx="30" fill="#18362B"/>
+  <text x="124" y="282" fill="#AED2C1" font-family="Segoe UI, Arial, sans-serif" font-size="14">RESUMO DA REDE</text>
+  <text x="124" y="340" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700">Parque conectado com alguns pontos de instabilidade</text>
+  <text x="124" y="372" fill="#C8E1D5" font-family="Segoe UI, Arial, sans-serif" font-size="16">Bom para quando voce quiser transmitir uma sensacao mais moderna sem perder operabilidade.</text>
+  <rect x="1058" y="264" width="258" height="96" rx="24" fill="#21463A"/>
+  <text x="1090" y="302" fill="#B5D6C8" font-family="Segoe UI, Arial, sans-serif" font-size="14">Mapa de estados</text>
+  <circle cx="1118" cy="332" r="10" fill="#1F8C4D"/>
+  <circle cx="1160" cy="332" r="10" fill="#D68C2F"/>
+  <circle cx="1202" cy="332" r="10" fill="#B4443A"/>
+  <text x="1228" y="337" fill="#E8F5EF" font-family="Segoe UI, Arial, sans-serif" font-size="14">121 online • 5 atencao • 2 offline</text>
+
+  <rect x="86" y="430" width="284" height="566" rx="30" fill="#FFFFFF" stroke="#DCE8E2"/>
+  <text x="116" y="478" fill="#18362B" font-family="Georgia, serif" font-size="28" font-weight="700">Cadastro lateral</text>
+  <text x="116" y="508" fill="#6A7D73" font-family="Segoe UI, Arial, sans-serif" font-size="15">Uma lateral enxuta, com foco em descoberta futura de novos tipos de dispositivo.</text>
+  <rect x="116" y="560" width="224" height="52" rx="16" fill="#F2F8F4" stroke="#DCE8E2"/>
+  <text x="136" y="593" fill="#2C4E40" font-family="Segoe UI, Arial, sans-serif" font-size="16">Camera</text>
+  <rect x="116" y="636" width="224" height="52" rx="16" fill="#F2F8F4" stroke="#DCE8E2"/>
+  <text x="136" y="669" fill="#96A69F" font-family="Segoe UI, Arial, sans-serif" font-size="16">cam-galpao-07</text>
+  <rect x="116" y="712" width="224" height="52" rx="16" fill="#F2F8F4" stroke="#DCE8E2"/>
+  <text x="136" y="745" fill="#96A69F" font-family="Segoe UI, Arial, sans-serif" font-size="16">192.0.2.57</text>
+  <rect x="116" y="788" width="224" height="52" rx="16" fill="#F2F8F4" stroke="#DCE8E2"/>
+  <text x="136" y="821" fill="#96A69F" font-family="Segoe UI, Arial, sans-serif" font-size="13">rtsp://192.0.2.57/stream</text>
+  <rect x="116" y="880" width="224" height="54" rx="27" fill="#18362B"/>
+  <text x="162" y="913" fill="#F6FCF8" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">Adicionar camera</text>
+
+  <rect x="400" y="430" width="954" height="328" rx="30" fill="#FFFFFF" stroke="#DCE8E2"/>
+  <text x="436" y="478" fill="#18362B" font-family="Georgia, serif" font-size="28" font-weight="700">Disponibilidade e relacoes</text>
+  <text x="436" y="506" fill="#6A7D73" font-family="Segoe UI, Arial, sans-serif" font-size="15">A tabela convive com mini-cartografias do ambiente para dar um senso de distribuicao.</text>
+  <rect x="1106" y="454" width="206" height="38" rx="19" fill="#F2F8F4" stroke="#DCE8E2"/>
+  <text x="1168" y="478" fill="#2C4E40" font-family="Segoe UI, Arial, sans-serif" font-size="15">Ultimos 30 dias</text>
+
+  <rect x="436" y="538" width="472" height="180" rx="24" fill="#F7FBF9"/>
+  <circle cx="542" cy="628" r="38" fill="#E6F2EC"/>
+  <circle cx="660" cy="584" r="24" fill="#E6F2EC"/>
+  <circle cx="770" cy="652" r="30" fill="#F9E7D2"/>
+  <circle cx="846" cy="584" r="24" fill="#F9E1DE"/>
+  <line x1="580" y1="618" x2="636" y2="592" stroke="#9EB9AC" stroke-width="3"/>
+  <line x1="694" y1="596" x2="742" y2="636" stroke="#CDB48D" stroke-width="3"/>
+  <line x1="794" y1="632" x2="824" y2="598" stroke="#D7A3A0" stroke-width="3"/>
+  <text x="516" y="632" fill="#1F8C4D" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">P1</text>
+  <text x="653" y="589" fill="#2C4E40" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">R3</text>
+  <text x="762" y="657" fill="#D68C2F" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">D2</text>
+  <text x="838" y="588" fill="#B4443A" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">G7</text>
+  <text x="468" y="692" fill="#6A7D73" font-family="Segoe UI, Arial, sans-serif" font-size="14">Mapa simbolico de setores para reforcar leitura por ambiente.</text>
+
+  <rect x="936" y="538" width="378" height="180" rx="24" fill="#F7FBF9"/>
+  <text x="970" y="580" fill="#6A7D73" font-family="Segoe UI, Arial, sans-serif" font-size="13">DISTRIBUICAO DE SAUDE</text>
+  <rect x="970" y="608" width="290" height="14" rx="7" fill="#E4EEE9"/>
+  <rect x="970" y="608" width="224" height="14" rx="7" fill="#1F8C4D"/>
+  <rect x="1194" y="608" width="40" height="14" rx="7" fill="#D68C2F"/>
+  <rect x="1234" y="608" width="26" height="14" rx="7" fill="#B4443A"/>
+  <text x="970" y="658" fill="#1F8C4D" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Online dominante</text>
+  <text x="970" y="682" fill="#6A7D73" font-family="Segoe UI, Arial, sans-serif" font-size="14">O amarelo aparece pouco, o vermelho aparece apenas como excecao.</text>
+
+  <rect x="400" y="784" width="954" height="212" rx="30" fill="#FFFFFF" stroke="#DCE8E2"/>
+  <text x="436" y="832" fill="#18362B" font-family="Georgia, serif" font-size="28" font-weight="700">Fila operacional</text>
+  <text x="436" y="860" fill="#6A7D73" font-family="Segoe UI, Arial, sans-serif" font-size="15">Cards horizontais amplos, ideais para filtros futuros e leitura de manutencao.</text>
+  <rect x="436" y="896" width="276" height="70" rx="20" fill="#EDF7F1"/>
+  <text x="462" y="924" fill="#1F8C4D" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">PORTARIA PRINCIPAL</text>
+  <text x="462" y="948" fill="#2A4036" font-family="Segoe UI, Arial, sans-serif" font-size="16">99.98% • estabilidade alta</text>
+
+  <rect x="738" y="896" width="276" height="70" rx="20" fill="#FFF4E8"/>
+  <text x="764" y="924" fill="#B06C19" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">RECEPCAO NORTE</text>
+  <text x="764" y="948" fill="#6C5A3D" font-family="Segoe UI, Arial, sans-serif" font-size="16">97.84% • observar latencia</text>
+
+  <rect x="1040" y="896" width="276" height="70" rx="20" fill="#FCEBE9"/>
+  <text x="1066" y="924" fill="#B4443A" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">GALPAO 07</text>
+  <text x="1066" y="948" fill="#654341" font-family="Segoe UI, Arial, sans-serif" font-size="16">89.04% • link intermitente</text>
+</svg>
+

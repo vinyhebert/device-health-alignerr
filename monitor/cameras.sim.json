@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cam-simulada-1",
+    "ip": "rtsp-sim",
+    "rtsp_url": "rtsp://rtsp-sim:554/cam-test"
+  }
+]
+

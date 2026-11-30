@@ -1,0 +1,74 @@
+/* Estilos dirigidos pelo JS: cores de estado por risco e status. */
+/* Tudo de layout/tipografia vive em utilitarios Tailwind no HTML. */
+
+/* ── Risco operacional: borda lateral nos cards ─────────────────────────── */
+
+.camera-card {
+  border-left-width: 4px;
+}
+
+.camera-card.risk-offline  { border-left-color: #f43f5e; }
+.camera-card.risk-unstable { border-left-color: #d97706; }
+.camera-card.risk-healthy  { border-left-color: #10b981; }
+.camera-card.risk-pending  { border-left-color: #94a3b8; }
+
+/* ── Pills e badges de risco ────────────────────────────────────────────── */
+
+.status-pill.risk-offline,
+.severity-badge.risk-offline {
+  background-color: #ffe4e6;
+  color: #be123c;
+}
+
+.status-pill.risk-unstable,
+.severity-badge.risk-unstable {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.status-pill.risk-healthy,
+.severity-badge.risk-healthy {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.status-pill.risk-pending,
+.severity-badge.risk-pending {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+/* ── Linha da tabela: faixa colorida discreta ───────────────────────────── */
+
+#availability-body tr.risk-offline  { box-shadow: inset 3px 0 0 #f43f5e; }
+#availability-body tr.risk-unstable { box-shadow: inset 3px 0 0 #d97706; }
+#availability-body tr.risk-healthy  { box-shadow: inset 3px 0 0 #10b981; }
+#availability-body tr.risk-pending  { box-shadow: inset 3px 0 0 #94a3b8; }
+
+/* ── Barra de disponibilidade ───────────────────────────────────────────── */
+
+.meter-fill.risk-offline  { background-color: #f43f5e; }
+.meter-fill.risk-unstable { background-color: #d97706; }
+.meter-fill.risk-healthy  { background-color: #10b981; }
+.meter-fill.risk-pending  { background-color: #94a3b8; }
+
+/* ── Status dot (online / offline / pending) ────────────────────────────── */
+
+.status-dot::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  margin-right: 0.5rem;
+  flex-shrink: 0;
+}
+
+.status-dot.online::before  { background-color: #10b981; box-shadow: 0 0 0 3px #d1fae5; }
+.status-dot.offline::before { background-color: #f43f5e; box-shadow: 0 0 0 3px #ffe4e6; }
+.status-dot.pending::before { background-color: #94a3b8; box-shadow: 0 0 0 3px #f1f5f9; }
+
+.status-dot.online  { color: #047857; }
+.status-dot.offline { color: #be123c; }
+.status-dot.pending { color: #475569; }
+

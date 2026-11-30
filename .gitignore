@@ -1,0 +1,20 @@
+# Local configuration and generated operational data
+.env
+.env.*
+!.env.example
+monitor/cameras.json
+monitor/data/
+# Python development artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.log
+# Editor and frontend dependencies
+.vscode/
+.idea/
+monitor/node_modules/
